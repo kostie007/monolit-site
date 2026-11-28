@@ -1,0 +1,1680 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171918">
+  <title>MONOLIT — ремонт и отделка</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #171918;
+      --panel: #202321;
+      --text: #f2f1ec;
+      --muted: #a4aaa3;
+      --line: rgba(255,255,255,.14);
+      --accent: #e8793d;
+      --display: 'Oswald', sans-serif;
+      --body: 'Manrope', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: white;
+    }
+
+    .progress {
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0;
+      background: var(--accent);
+    }
+
+    /* HEADER */
+
+    .header {
+      height: 82px;
+      padding: 0 7%;
+      position: absolute;
+      z-index: 50;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      font: 600 29px var(--display);
+      letter-spacing: 3px;
+    }
+
+    .logo b {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav {
+      display: flex;
+      gap: 34px;
+    }
+
+    .nav a {
+      font-size: 11px;
+      color: #d0d2cc;
+      transition: .25s;
+    }
+
+    .nav a:hover {
+      color: var(--accent);
+    }
+
+    .header-cta {
+      border: 1px solid rgba(255,255,255,.4);
+      padding: 13px 17px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .7px;
+      transition: .25s;
+    }
+
+    .header-cta:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .menu {
+      display: none;
+      background: none;
+      border: 0;
+      color: white;
+      font-size: 25px;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 760px;
+      height: 100vh;
+      max-height: 1000px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(13,16,14,.94), rgba(13,16,14,.72) 48%, rgba(13,16,14,.12)),
+        linear-gradient(0deg, rgba(13,16,14,.55), transparent 45%),
+        url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=90') center/cover;
+      animation: zoom 1.8s ease both;
+    }
+
+    @keyframes zoom {
+      from { transform: scale(1.07); }
+      to { transform: scale(1); }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      padding: 95px 7% 0;
+      width: 100%;
+    }
+
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      color: #d0d2cc;
+      margin-bottom: 30px;
+    }
+
+    .kicker:before {
+      content: "";
+      width: 38px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1, .display {
+      font-family: var(--display);
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(68px, 9vw, 138px);
+      line-height: .96;
+      letter-spacing: -1.5px;
+      max-width: 1100px;
+    }
+
+    h1 .outline {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,.85);
+    }
+
+    .orange {
+      color: var(--accent);
+    }
+
+    .hero-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      max-width: 850px;
+      margin-top: 42px;
+    }
+
+    .hero-bottom p {
+      max-width: 365px;
+      color: #c2c6bf;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .circle-link {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .circle-link i {
+      font-style: normal;
+      width: 48px;
+      height: 48px;
+      border: 1px solid #aeb2aa;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      transition: .3s;
+    }
+
+    .circle-link:hover i {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: rotate(45deg);
+    }
+
+    .hero-index {
+      position: absolute;
+      right: 7%;
+      bottom: 38px;
+      color: #c3c6c0;
+      font: 18px var(--display);
+      letter-spacing: 3px;
+    }
+
+    .side-note {
+      position: absolute;
+      right: 25px;
+      top: 43%;
+      writing-mode: vertical-rl;
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: #aeb2aa;
+    }
+
+    /* GENERAL SECTIONS */
+
+    .section {
+      padding: 115px 7%;
+    }
+
+    .label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--muted);
+    }
+
+    .label b {
+      color: var(--accent);
+      margin-right: 9px;
+    }
+
+    /* ABOUT */
+
+    .intro {
+      display: grid;
+      grid-template-columns: 24% 1fr;
+      background: #1c1f1d;
+    }
+
+    .intro h2 {
+      font: 400 clamp(42px, 5.5vw, 76px)/1.16 var(--display);
+      text-transform: uppercase;
+      max-width: 950px;
+    }
+
+    .intro-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 35px;
+      margin-top: 36px;
+    }
+
+    .intro-bottom p {
+      max-width: 510px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .under-link {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 10px;
+    }
+
+    .under-link span {
+      color: var(--accent);
+      margin-left: 10px;
+    }
+
+    /* SERVICES */
+
+    .section-head {
+      margin-bottom: 48px;
+    }
+
+    .section-head h2 {
+      font: 500 clamp(43px, 5.5vw, 75px)/1.05 var(--display);
+      margin-top: 20px;
+      text-transform: uppercase;
+    }
+
+    .section-head p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 15px;
+    }
+
+    .services {
+      background: var(--bg);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .service {
+      background: var(--panel);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .service-photo {
+      height: 330px;
+      background-size: cover;
+      background-position: center;
+      transition: transform .7s;
+    }
+
+    .service:hover .service-photo {
+      transform: scale(1.055);
+    }
+
+    .photo-a {
+      background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85');
+    }
+
+    .photo-b {
+      background-image: url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85');
+    }
+
+    .photo-c {
+      background-image: url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85');
+    }
+
+    .service-num {
+      position: absolute;
+      top: 18px;
+      left: 20px;
+      font: 20px var(--display);
+    }
+
+    .service-info {
+      padding: 25px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      align-items: flex-end;
+    }
+
+    .service-info h3 {
+      font: 400 27px var(--display);
+      margin-bottom: 9px;
+    }
+
+    .service-info p {
+      font-size: 11px;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 280px;
+    }
+
+    .arrow {
+      width: 39px;
+      height: 39px;
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      transition: .25s;
+    }
+
+    .arrow:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: rotate(45deg);
+    }
+
+    /* STATEMENT */
+
+    .statement {
+      min-height: 530px;
+      padding: 100px 7%;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .statement:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(15,18,16,.94), rgba(15,18,16,.45)),
+        url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=2000&q=85') center/cover;
+    }
+
+    .statement-content {
+      position: relative;
+    }
+
+    .statement small {
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 3px;
+      font-size: 10px;
+    }
+
+    .statement h2 {
+      font: 500 clamp(65px, 9vw, 120px)/.98 var(--display);
+      margin: 28px 0;
+      text-transform: uppercase;
+    }
+
+    .statement p {
+      font-size: 12px;
+      line-height: 1.9;
+      color: #c1c5bd;
+      max-width: 350px;
+    }
+
+    /* PROJECTS */
+
+    .projects {
+      background: #1c1f1d;
+    }
+
+    .projects-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 30px;
+    }
+
+    .projects-head p {
+      max-width: 220px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 38px 20px;
+    }
+
+    .project:first-child {
+      grid-column: span 2;
+    }
+
+    .project-img {
+      height: 330px;
+      background-size: cover;
+      background-position: center;
+      transition: transform .7s;
+    }
+
+    .project:first-child .project-img {
+      height: 520px;
+    }
+
+    .project {
+      overflow: hidden;
+    }
+
+    .project:hover .project-img {
+      transform: scale(1.025);
+    }
+
+    .project-one {
+      background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=90');
+    }
+
+    .project-two {
+      background-image: url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85');
+    }
+
+    .project-three {
+      background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85');
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-top: 18px;
+    }
+
+    .project-meta small {
+      font-size: 9px;
+      letter-spacing: 1.4px;
+      color: var(--muted);
+    }
+
+    .project-meta h3 {
+      font: 400 26px var(--display);
+      margin-top: 7px;
+    }
+
+    .project-meta time {
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    .note {
+      font-size: 10px;
+      color: #777e76;
+      margin-top: 25px;
+    }
+
+    /* CALCULATOR */
+
+    .calculator {
+      display: grid;
+      grid-template-columns: 1fr .85fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .calculator h2 {
+      font: 500 clamp(44px, 5.5vw, 75px)/1.05 var(--display);
+      margin-top: 20px;
+      text-transform: uppercase;
+    }
+
+    .calculator-copy {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+      max-width: 410px;
+      margin-top: 23px;
+    }
+
+    .hint {
+      border-left: 2px solid var(--accent);
+      padding-left: 15px;
+      color: #939990;
+      font-size: 10px;
+      line-height: 1.8;
+      margin-top: 30px;
+      max-width: 370px;
+    }
+
+    .calc-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 36px;
+    }
+
+    .calc-box label {
+      display: block;
+      color: #c9ccc5;
+      font-size: 11px;
+      margin-bottom: 12px;
+    }
+
+    .calc-box select,
+    .contact-form select {
+      width: 100%;
+      background: #303531;
+      color: white;
+      border: 1px solid #454b45;
+      padding: 15px;
+      outline: none;
+      border-radius: 0;
+      font-size: 11px;
+    }
+
+    .area-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+    }
+
+    .area-row strong {
+      font: 24px var(--display);
+      color: var(--accent);
+    }
+
+    input[type=range] {
+      width: 100%;
+      accent-color: var(--accent);
+      margin: 18px 0 8px;
+    }
+
+    .range-ends {
+      display: flex;
+      justify-content: space-between;
+      color: #858d84;
+      font-size: 9px;
+    }
+
+    .total {
+      border-top: 1px solid var(--line);
+      margin-top: 30px;
+      padding-top: 24px;
+    }
+
+    .total small {
+      font-size: 9px;
+      color: var(--muted);
+      letter-spacing: 1.5px;
+    }
+
+    .total strong {
+      display: block;
+      font: 44px var(--display);
+      color: var(--accent);
+      margin-top: 8px;
+    }
+
+    .btn {
+      width: 100%;
+      border: 0;
+      background: var(--accent);
+      color: white;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 25px;
+      transition: .25s;
+    }
+
+    .btn:hover {
+      background: #f08b50;
+    }
+
+    .btn span {
+      font-size: 18px;
+    }
+
+    /* PROCESS */
+
+    .process {
+      background: #1c1f1d;
+    }
+
+    .steps {
+      border-top: 1px solid var(--line);
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 90px 1fr 30px;
+      gap: 20px;
+      align-items: center;
+      padding: 27px 5px;
+      border-bottom: 1px solid var(--line);
+      transition: .25s;
+    }
+
+    .step:hover {
+      padding-left: 17px;
+    }
+
+    .step-num {
+      font: 26px var(--display);
+      color: var(--accent);
+    }
+
+    .step h3 {
+      font: 400 27px var(--display);
+    }
+
+    .step p {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-top: 7px;
+    }
+
+    .step-arrow {
+      color: var(--accent);
+      font-size: 21px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      position: relative;
+      background: #202421;
+      overflow: hidden;
+    }
+
+    .contact:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .13;
+      background: url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1800&q=85') center/cover;
+    }
+
+    .contact-inner {
+      position: relative;
+    }
+
+    .contact h2 {
+      font: 500 clamp(60px, 8vw, 108px)/.98 var(--display);
+      margin: 30px 0 55px;
+      text-transform: uppercase;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr .85fr;
+      gap: 85px;
+    }
+
+    .contact-copy {
+      font-size: 13px;
+      color: #b8beb6;
+      line-height: 2;
+      max-width: 360px;
+      margin-bottom: 38px;
+    }
+
+    .detail {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 23px;
+    }
+
+    .detail small {
+      font-size: 9px;
+      color: var(--muted);
+      letter-spacing: 2px;
+    }
+
+    .detail a {
+      font: 25px var(--display);
+    }
+
+    .detail a:hover {
+      color: var(--accent);
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      background: transparent;
+      color: white;
+      border: 0;
+      border-bottom: 1px solid rgba(255,255,255,.25);
+      padding: 17px 0;
+      outline: 0;
+      font-size: 12px;
+      margin-bottom: 12px;
+      border-radius: 0;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: #a1a79f;
+    }
+
+    .contact-form textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .contact-form select {
+      margin: 12px 0 4px;
+    }
+
+    .form-note {
+      font-size: 9px;
+      color: #858d84;
+      line-height: 1.7;
+      margin-top: 12px;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      min-height: 105px;
+      background: #131614;
+      padding: 25px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer p,
+    .footer small,
+    .footer a:last-child {
+      font-size: 9px;
+      color: #858d84;
+      letter-spacing: 1px;
+    }
+
+    /* ANIMATIONS */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition:
+        opacity .75s ease,
+        transform .75s cubic-bezier(.2,.7,.2,1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 100;
+      right: 22px;
+      bottom: 22px;
+      background: var(--accent);
+      color: white;
+      padding: 17px 22px;
+      font-size: 12px;
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: .3s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* MOBILE */
+
+    @media(max-width:1000px) {
+      .header { padding: 0 5%; }
+      .section { padding: 90px 5%; }
+      .service-grid { grid-template-columns: 1fr 1fr; }
+      .service:first-child { grid-column: span 2; }
+      .calculator { gap: 40px; }
+      .contact-grid { gap: 40px; }
+    }
+
+    @media(max-width:700px) {
+      .header {
+        height: 72px;
+        padding: 0 6%;
+      }
+
+      .nav {
+        display: none;
+        position: absolute;
+        top: 71px;
+        left: 0;
+        width: 100%;
+        padding: 25px 6%;
+        background: #1b1f1c;
+        flex-direction: column;
+        gap: 22px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav.open { display: flex; }
+      .header-cta { display: none; }
+      .menu { display: block; }
+
+      .hero {
+        min-height: 690px;
+        height: 90vh;
+      }
+
+      .hero-inner { padding: 75px 6% 0; }
+
+      h1 { font-size: clamp(55px, 12vw, 83px); }
+
+      .hero-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      .side-note { display: none; }
+
+      .section { padding: 75px 6%; }
+
+      .intro {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .intro h2 { font-size: 47px; }
+
+      .intro-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .section-head h2,
+      .calculator h2 {
+        font-size: 47px;
+      }
+
+      .service-grid { grid-template-columns: 1fr; }
+      .service:first-child { grid-column: auto; }
+      .service-photo { height: 300px; }
+
+      .statement {
+        min-height: 450px;
+        padding: 75px 6%;
+      }
+
+      .statement h2 { font-size: 72px; }
+
+      .projects-head { display: block; }
+
+      .projects-head p { margin-top: 17px; }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .project:first-child { grid-column: auto; }
+
+      .project-img,
+      .project:first-child .project-img {
+        height: 300px;
+      }
+
+      .calculator {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .calc-box { padding: 25px; }
+
+      .step {
+        grid-template-columns: 42px 1fr 20px;
+        gap: 12px;
+      }
+
+      .step h3 { font-size: 22px; }
+      .step p { font-size: 10px; }
+
+      .contact h2 { font-size: 65px; }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .footer {
+        padding: 30px 6%;
+        flex-wrap: wrap;
+      }
+
+      .footer p { display: none; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="progress" id="progress"></div>
+
+  <!-- HEADER -->
+
+  <header class="header">
+    <a class="logo" href="#">MONOLIT<b>.</b></a>
+
+    <nav class="nav" id="nav">
+      <a href="#services">Услуги</a>
+      <a href="#projects">Проекты</a>
+      <a href="#about">О компании</a>
+      <a href="#process">Этапы работы</a>
+    </nav>
+
+    <a class="header-cta" href="#contact">ОБСУДИТЬ ПРОЕКТ ↗</a>
+
+    <button class="menu" id="menu" aria-label="Открыть меню">☰</button>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero">
+      <div class="hero-inner">
+
+        <div class="kicker reveal">
+          РЕМОНТ И ОТДЕЛКА ИНТЕРЬЕРОВ
+        </div>
+
+        <h1 class="reveal">
+          ПРОСТРАНСТВО<br>
+          <span class="outline">ВАШЕГО</span> ХАРАКТЕРА<span class="orange">.</span>
+        </h1>
+
+        <div class="hero-bottom reveal">
+          <p>
+            Создаём интерьеры, в которых эстетика встречается
+            с точностью исполнения. От подготовки основания
+            до последнего штриха.
+          </p>
+
+          <a class="circle-link" href="#projects">
+            Смотреть проекты
+            <i>↘</i>
+          </a>
+        </div>
+
+      </div>
+
+      <div class="side-note">
+        DESIGN / RENOVATION / INTERIOR
+      </div>
+
+      <div class="hero-index">01 / 04</div>
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="section intro" id="about">
+
+      <div class="label">
+        <b>01</b> / НАШ ПОДХОД
+      </div>
+
+      <div>
+
+        <h2 class="reveal">
+          РЕМОНТ — ЭТО НЕ ПРОСТО НОВЫЕ СТЕНЫ.
+          ЭТО НОВОЕ
+          <span class="orange">ОЩУЩЕНИЕ ПРОСТРАНСТВА.</span>
+        </h2>
+
+        <div class="intro-bottom reveal">
+
+          <p>
+            MONOLIT — команда специалистов по ремонту и отделке
+            жилых и коммерческих помещений. Мы внимательно
+            относимся к каждой детали: от геометрии поверхностей
+            до финального освещения.
+          </p>
+
+          <a class="under-link" href="#contact">
+            РАССКАЗАТЬ О СВОЕЙ ЗАДАЧЕ
+            <span>↗</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+
+    <section class="section services" id="services">
+
+      <div class="section-head reveal">
+
+        <div class="label">
+          <b>02</b> / ЧТО МЫ ДЕЛАЕМ
+        </div>
+
+        <h2>УСЛУГИ<span class="orange">.</span></h2>
+
+        <p>
+          Полный цикл ремонтных и отделочных работ —
+          с понятным планом и вниманием к результату.
+        </p>
+
+      </div>
+
+      <div class="service-grid">
+
+        <article class="service reveal">
+          <div class="service-photo photo-a"></div>
+          <span class="service-num">01 / 03</span>
+
+          <div class="service-info">
+            <div>
+              <h3>Ремонт квартир</h3>
+              <p>
+                От обновления отдельных помещений
+                до комплексного ремонта квартиры.
+              </p>
+            </div>
+
+            <a class="arrow" href="#contact">↗</a>
+          </div>
+        </article>
+
+        <article class="service reveal">
+          <div class="service-photo photo-b"></div>
+          <span class="service-num">02 / 03</span>
+
+          <div class="service-info">
+            <div>
+              <h3>Отделка помещений</h3>
+              <p>
+                Штукатурка, малярные работы, напольные
+                покрытия и монтаж деталей интерьера.
+              </p>
+            </div>
+
+            <a class="arrow" href="#contact">↗</a>
+          </div>
+        </article>
+
+        <article class="service reveal">
+          <div class="service-photo photo-c"></div>
+          <span class="service-num">03 / 03</span>
+
+          <div class="service-info">
+            <div>
+              <h3>Ремонт под ключ</h3>
+              <p>
+                Организация работ от подготовки объекта
+                до финальной приёмки.
+              </p>
+            </div>
+
+            <a class="arrow" href="#contact">↗</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- STATEMENT -->
+
+    <section class="statement">
+
+      <div class="statement-content reveal">
+
+        <small>НАШ ПРИНЦИП</small>
+
+        <h2>
+          КАЧЕСТВО<br>
+          ВИДНО <span class="orange">В ДЕТАЛЯХ.</span>
+        </h2>
+
+        <p>
+          Ровные линии. Точные стыки. Продуманные материалы.
+          Результат, который не нужно объяснять.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section class="section projects" id="projects">
+
+      <div class="section-head projects-head reveal">
+
+        <div>
+          <div class="label">
+            <b>03</b> / ПОРТФОЛИО
+          </div>
+
+          <h2>
+            ПРОСТРАНСТВА<br>
+            <span class="orange">С ХАРАКТЕРОМ.</span>
+          </h2>
+        </div>
+
+        <p>
+          Визуальные примеры интерьеров, которые
+          задают направление нашей работы.
+        </p>
+
+      </div>
+
+      <div class="project-grid">
+
+        <article class="project reveal">
+          <div class="project-img project-one"></div>
+
+          <div class="project-meta">
+            <div>
+              <small>ЖИЛОЙ ИНТЕРЬЕР</small>
+              <h3>Тихая геометрия</h3>
+            </div>
+            <time>01 / 2026</time>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-img project-two"></div>
+
+          <div class="project-meta">
+            <div>
+              <small>СОВРЕМЕННАЯ КЛАССИКА</small>
+              <h3>Тёплый минимализм</h3>
+            </div>
+            <time>02 / 2026</time>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-img project-three"></div>
+
+          <div class="project-meta">
+            <div>
+              <small>ИНТЕРЬЕР</small>
+              <h3>Форма и материал</h3>
+            </div>
+            <time>03 / 2026</time>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="note">
+        * Изображения используются как демонстрационные визуальные
+        примеры, не как подтверждение выполненных объектов.
+      </p>
+
+    </section>
+
+    <!-- CALCULATOR -->
+
+    <section class="section calculator" id="calculator">
+
+      <div class="reveal">
+
+        <div class="label">
+          <b>04</b> / ПРЕДВАРИТЕЛЬНЫЙ РАСЧЁТ
+        </div>
+
+        <h2>
+          РАССЧИТАЕМ<br>
+          <span class="orange">ВАШ РЕМОНТ.</span>
+        </h2>
+
+        <p class="calculator-copy">
+          Выберите тип работ и площадь помещения,
+          чтобы получить ориентир по бюджету.
+        </p>
+
+        <p class="hint">
+          Расчёт предварительный. Точная стоимость зависит
+          от состояния объекта, материалов и состава работ.
+        </p>
+
+      </div>
+
+      <div class="calc-box reveal">
+
+        <label for="type">Тип ремонта</label>
+
+        <select id="type">
+          <option value="5000">Косметический ремонт</option>
+          <option value="9000">Капитальный ремонт</option>
+          <option value="14000">Ремонт под ключ</option>
+        </select>
+
+        <div class="area-row">
+          <label for="area">Площадь помещения</label>
+          <strong><span id="areaValue">60</span> м²</strong>
+        </div>
+
+        <input
+          id="area"
+          type="range"
+          min="20"
+          max="200"
+          value="60"
+          step="5"
+        >
+
+        <div class="range-ends">
+          <span>20 м²</span>
+          <span>200 м²</span>
+        </div>
+
+        <div class="total">
+          <small>ОРИЕНТИРОВОЧНАЯ СТОИМОСТЬ</small>
+          <strong id="total">540 000 ₽</strong>
+        </div>
+
+        <a class="btn" href="#contact">
+          Обсудить смету
+          <span>↗</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+
+    <section class="section process" id="process">
+
+      <div class="section-head reveal">
+
+        <div class="label">
+          <b>05</b> / ПОРЯДОК РАБОТЫ
+        </div>
+
+        <h2>
+          ОТ ПЕРВОГО ЗАМЕРА<br>
+          ДО <span class="orange">СДАЧИ ОБЪЕКТА.</span>
+        </h2>
+
+      </div>
+
+      <div class="steps">
+
+        <div class="step reveal">
+          <span class="step-num">01</span>
+
+          <div>
+            <h3>Знакомство и замер</h3>
+            <p>
+              Обсуждаем задачу, осматриваем помещение
+              и фиксируем ваши пожелания.
+            </p>
+          </div>
+
+          <span class="step-arrow">↗</span>
+        </div>
+
+        <div class="step reveal">
+          <span class="step-num">02</span>
+
+          <div>
+            <h3>Смета и планирование</h3>
+            <p>
+              Согласовываем перечень работ, материалы,
+              бюджет и последовательность этапов.
+            </p>
+          </div>
+
+          <span class="step-arrow">↗</span>
+        </div>
+
+        <div class="step reveal">
+          <span class="step-num">03</span>
+
+          <div>
+            <h3>Ремонт и отделка</h3>
+            <p>
+              Выполняем работы по согласованному плану
+              и контролируем качество исполнения.
+            </p>
+          </div>
+
+          <span class="step-arrow">↗</span>
+        </div>
+
+        <div class="step reveal">
+          <span class="step-num">04</span>
+
+          <div>
+            <h3>Приёмка результата</h3>
+            <p>
+              Проверяем выполненные работы вместе
+              с заказчиком и передаём объект.
+            </p>
+          </div>
+
+          <span class="step-arrow">↗</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="section contact" id="contact">
+
+      <div class="contact-inner">
+
+        <div class="label reveal">
+          <b>06</b> / ОБСУДИМ ПРОЕКТ
+        </div>
+
+        <h2 class="reveal">
+          ДАВАЙТЕ СОЗДАДИМ<br>
+          <span class="orange">ЧТО-ТО СИЛЬНОЕ.</span>
+        </h2>
+
+        <div class="contact-grid">
+
+          <div class="reveal">
+
+            <p class="contact-copy">
+              Расскажите, какое пространство вы хотите изменить.
+              Обсудим задачу, возможные решения и следующие шаги.
+            </p>
+
+            <div class="detail">
+              <small>ТЕЛЕФОН</small>
+              <a href="tel:+79000000000">+7 (900) 000-00-00</a>
+            </div>
+
+            <div class="detail">
+              <small>ЭЛЕКТРОННАЯ ПОЧТА</small>
+              <a href="mailto:hello@monolit.ru">hello@monolit.ru</a>
+            </div>
+
+          </div>
+
+          <form class="contact-form reveal" id="form">
+
+            <input
+              name="name"
+              placeholder="Ваше имя"
+              required
+            >
+
+            <input
+              name="phone"
+              type="tel"
+              placeholder="Номер телефона"
+              required
+            >
+
+            <select name="service" required>
+              <option value="" disabled selected>
+                Какая услуга интересует?
+              </option>
+              <option>Ремонт квартиры</option>
+              <option>Отделка помещений</option>
+              <option>Ремонт под ключ</option>
+              <option>Другое</option>
+            </select>
+
+            <textarea
+              name="message"
+              placeholder="Коротко расскажите о проекте"
+            ></textarea>
+
+            <button class="btn" type="submit">
+              Отправить заявку
+              <span>↗</span>
+            </button>
+
+            <p class="form-note">
+              Демонстрационная форма: данные не отправляются
+              и не сохраняются на сервере.
+            </p>
+
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <a class="logo" href="#">
+      MONOLIT<b>.</b>
+    </a>
+
+    <p>РЕМОНТ И ОТДЕЛКА ИНТЕРЬЕРОВ</p>
+
+    <small>
+      © <span id="year"></span> MONOLIT · DEMO
+    </small>
+
+    <a href="#">НАВЕРХ ↑</a>
+
+  </footer>
+
+  <div class="toast" id="toast">
+    Это демонстрация: форма пока не отправляет заявку.
+  </div>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // Индикатор прокрутки страницы
+
+    const progress = document.getElementById('progress');
+
+    window.addEventListener('scroll', () => {
+
+      const max =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      progress.style.width =
+        (max > 0 ? window.scrollY / max * 100 : 0) + '%';
+
+    });
+
+
+    // Мобильное меню
+
+    const menu = document.getElementById('menu');
+    const nav = document.getElementById('nav');
+
+    menu.addEventListener('click', () => {
+      nav.classList.toggle('open');
+    });
+
+    nav.querySelectorAll('a').forEach(link => {
+
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+      });
+
+    });
+
+
+    // Калькулятор стоимости ремонта
+
+    const type = document.getElementById('type');
+    const area = document.getElementById('area');
+    const areaValue = document.getElementById('areaValue');
+    const total = document.getElementById('total');
+
+    function calculate() {
+
+      areaValue.textContent = area.value;
+
+      total.textContent =
+        (Number(type.value) * Number(area.value))
+        .toLocaleString('ru-RU') + ' ₽';
+
+    }
+
+    type.addEventListener('change', calculate);
+    area.addEventListener('input', calculate);
+
+    calculate();
+
+
+    // Автоматический год в подвале
+
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+
+
+    // Анимации появления при прокрутке
+
+    const observer = new IntersectionObserver(entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add('visible');
+
+          observer.unobserve(entry.target);
+
+        }
+
+      });
+
+    }, {
+      threshold: 0.12
+    });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      observer.observe(el);
+    });
+
+
+    // Демонстрационная форма
+
+    const form = document.getElementById('form');
+    const toast = document.getElementById('toast');
+
+    let toastTimer;
+
+    form.addEventListener('submit', event => {
+
+      event.preventDefault();
+
+      toast.classList.add('show');
+
+      clearTimeout(toastTimer);
+
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+
+      form.reset();
+
+    });
+
+
+    // Кнопка прокрутки наверх
+
+    document.querySelector('.footer a:last-child')
+      .addEventListener('click', event => {
+
+        event.preventDefault();
+
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+
+      });
+
+  </script>
+
+</body>
+</html>
